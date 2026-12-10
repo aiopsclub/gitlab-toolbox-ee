@@ -1,6 +1,6 @@
 # gitlab-toolbox image with an in-place patch to s3cmd's upload MD5/ETag check.
 #
-# Why: s3cmd 2.3.0 (bundled in the toolbox image) compares the S3 ETag
+# Why: s3cmd 2.4.0 (bundled in the toolbox image) compares the S3 ETag
 # case-sensitively against the local lowercase MD5 hexdigest in send_file().
 # Object stores that answer with UPPERCASE hex etags fail every upload with
 # "MD5 Sums don't match!" until s3cmd gives up, aborting gitlab-backup.
@@ -13,7 +13,7 @@
 # image bumps keep every upstream s3cmd fix. Guards make a silent no-op
 # impossible: grep fails the build if upstream ever rewrites the line,
 # py_compile fails it if the sed corrupts the file.
-ARG BASE_IMAGE=registry.jihulab.com/gitlab-cn/build/cng-images/gitlab-toolbox-jh:v16.7.10
+ARG BASE_IMAGE=registry.jihulab.com/gitlab-cn/build/cng-images/gitlab-toolbox-jh:v16.8.10
 FROM ${BASE_IMAGE}
 
 USER root
