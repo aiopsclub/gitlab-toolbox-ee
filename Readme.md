@@ -4,13 +4,13 @@ Hardened [GitLab toolbox](https://gitlab.com/gitlab-org/build/CNG/-/tree/master/
 container image for GitLab backup jobs (`gitlab-backup` uploads to object
 storage via the bundled s3cmd).
 
-Default base image: `registry.jihulab.com/gitlab-cn/build/cng-images/gitlab-toolbox-jh:v16.7.10`
+Default base image: `registry.jihulab.com/gitlab-cn/build/cng-images/gitlab-toolbox-jh:v16.8.10`
 (JiHu / 极狐 GitLab). Override at build time with `--build-arg BASE_IMAGE=...`,
-e.g. the official EE image `registry.gitlab.com/gitlab-org/build/cng/gitlab-toolbox-ee:v16.7.10`.
+e.g. the official EE image `registry.gitlab.com/gitlab-org/build/cng/gitlab-toolbox-ee:v16.8.10`.
 
 ## What it patches
 
-s3cmd 2.3.0 (bundled in the toolbox image) verifies uploads by comparing the
+s3cmd 2.4.0 (bundled in the toolbox image) verifies uploads by comparing the
 ETag returned by the object store with the locally computed MD5 hexdigest,
 **case-sensitively** (`S3/S3.py`, `send_file()`):
 
@@ -43,7 +43,7 @@ still skipping multipart (`-`) ETags and KMS-encrypted objects.
 3. Tag `v*` to publish a release image (or merge to `main` for `canary`).
 
 Verified base images (S3.py extracted from the published image layer and
-byte-compared against the official s3cmd 2.3.0 sdist on PyPI):
+byte-compared against the matching official s3cmd sdist on PyPI):
 
 | Base image | python | bundled s3cmd | S3.py == PyPI sdist | target line |
 |---|---|---|---|---|
@@ -54,6 +54,7 @@ byte-compared against the official s3cmd 2.3.0 sdist on PyPI):
 | `gitlab-toolbox-jh:v16.5.10` | 3.9.18 | 2.3.0 | ✅ | unique, no `.lower()` |
 | `gitlab-toolbox-jh:v16.6.10` | 3.9.18 | 2.3.0 | ✅ | unique, no `.lower()` |
 | `gitlab-toolbox-jh:v16.7.10` | 3.9.18 | 2.3.0 | ✅ | unique, no `.lower()` |
+| `gitlab-toolbox-jh:v16.8.10` | 3.9.18 | 2.4.0 | ✅ | unique, no `.lower()` |
 
 Images are published to `ghcr.io/aiopsclub/gitlab-toolbox-ee` on pushes to
 `main` (`canary` tag) and `v*` tags (release) via GitHub Actions.
