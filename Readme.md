@@ -4,9 +4,9 @@ Hardened [GitLab toolbox](https://gitlab.com/gitlab-org/build/CNG/-/tree/master/
 container image for GitLab backup jobs (`gitlab-backup` uploads to object
 storage via the bundled s3cmd).
 
-Default base image: `registry.jihulab.com/gitlab-cn/build/cng-images/gitlab-toolbox-jh:v17.3.7`
+Default base image: `registry.jihulab.com/gitlab-cn/build/cng-images/gitlab-toolbox-jh:v17.4.6`
 (JiHu / 极狐 GitLab). Override at build time with `--build-arg BASE_IMAGE=...`,
-e.g. the official EE image `registry.gitlab.com/gitlab-org/build/cng/gitlab-toolbox-ee:v17.3.7`.
+e.g. the official EE image `registry.gitlab.com/gitlab-org/build/cng/gitlab-toolbox-ee:v17.4.6`.
 
 ## What it patches
 
@@ -62,6 +62,7 @@ byte-compared against the matching official s3cmd sdist on PyPI):
 | `gitlab-toolbox-jh:v17.1.8` | 3.9.19 | 2.4.0 | ✅ | unique, no `.lower()` |
 | `gitlab-toolbox-jh:v17.2.9` | 3.9.19 | 2.4.0 | ✅ | unique, no `.lower()` |
 | `gitlab-toolbox-jh:v17.3.7` | 3.9.19 | 2.4.0 | ✅ | unique, no `.lower()` |
+| `gitlab-toolbox-jh:v17.4.6` | 3.9.20 | 2.4.0 | ✅ | unique, no `.lower()` |
 
 Images are published to `ghcr.io/aiopsclub/gitlab-toolbox-ee` on pushes to
 `main` (`canary` tag) and `v*` tags (release) via GitHub Actions.
